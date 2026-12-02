@@ -1,0 +1,7 @@
+<resources>
+    <string name="music">음악</string>
+    <string name="remote">리모컨</string>
+    <string name="audio">오디오</string>
+    <string name="actions">액션</string>
+    <string name="wake">PC 깨우기</string>
+</resources>

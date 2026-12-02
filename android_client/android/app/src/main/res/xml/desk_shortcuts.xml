@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="remote" android:icon="@drawable/ic_desk" android:shortcutShortLabel="@string/remote">
+        <intent android:action="com.deskcontrol.OPEN_REMOTE" android:targetPackage="com.deskcontrol.desk_control" android:targetClass="com.deskcontrol.desk_control.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="audio" android:icon="@drawable/ic_desk" android:shortcutShortLabel="@string/audio">
+        <intent android:action="com.deskcontrol.OPEN_AUDIO" android:targetPackage="com.deskcontrol.desk_control" android:targetClass="com.deskcontrol.desk_control.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="music" android:icon="@drawable/ic_desk" android:shortcutShortLabel="@string/music">
+        <intent android:action="com.deskcontrol.OPEN_HOME" android:targetPackage="com.deskcontrol.desk_control" android:targetClass="com.deskcontrol.desk_control.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="wake" android:icon="@drawable/ic_desk" android:shortcutShortLabel="@string/wake">
+        <intent android:action="com.deskcontrol.OPEN_WAKE" android:targetPackage="com.deskcontrol.desk_control" android:targetClass="com.deskcontrol.desk_control.MainActivity"/>
+    </shortcut>
+</shortcuts>

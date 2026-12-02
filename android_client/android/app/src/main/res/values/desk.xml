@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name" translatable="false">DESK CONTROL</string>
+    <string name="music">Music</string>
+    <string name="remote">Remote</string>
+    <string name="audio">Audio</string>
+    <string name="actions">Actions</string>
+    <string name="wake">Wake PC</string>
+    <style name="DeskWidgetButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#B6D5BF</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

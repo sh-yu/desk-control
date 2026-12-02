@@ -1,0 +1,63 @@
+name: Build and verify
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-and-extension:
+    runs-on: windows-2025
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: browser_extension/package-lock.json
+      - run: dotnet run --project tests/windows_smoke/DeskControl.Smoke.csproj
+      - run: dotnet publish windows_host/DeskControl.csproj -c Release -r win-x64 --self-contained -o dist/windows-x64
+      - run: Copy-Item -LiteralPath 'LICENSE','THIRD_PARTY_NOTICES.md' -Destination dist/windows-x64
+      - run: npm ci --ignore-scripts
+        working-directory: browser_extension
+      - run: npm run build
+        working-directory: browser_extension
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskControl-Windows-and-Chromium
+          path: |
+            dist/windows-x64/
+            browser_extension/dist/
+            scripts/register-browser.ps1
+            scripts/install-windows.ps1
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.6'
+      - run: flutter pub get --enforce-lockfile
+        working-directory: android_client
+      - run: flutter analyze
+        working-directory: android_client
+      - run: flutter test
+        working-directory: android_client
+      - run: flutter build apk --debug
+        working-directory: android_client
+      - run: flutter build apk --release
+        working-directory: android_client
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskControl-Android
+          path: android_client/build/app/outputs/flutter-apk/*.apk

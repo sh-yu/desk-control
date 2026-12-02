@@ -1,0 +1,9 @@
+/dist/
+/artifacts/
+**/bin/
+**/obj/
+**/node_modules/
+**/key.properties
+*.jks
+*.pfx
+*.user

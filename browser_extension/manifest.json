@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "DESK CONTROL for YouTube Music",
+  "version": "0.1.0",
+  "description": "Connect YouTube Music to the DESK CONTROL Windows host.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtQHvxEjjDhEv8I2WJALQOXNK9iviHcDahAsldLTOed5zGG8MHQjJWT6+s1xd5vPzm27G8+NsjuH3h1pelP2VsVkVPDJniEBlPRNZ4tYfrh8V2BwHZc8axzGTYlQ0EreNQhm9mUJlysbAI0NQdw3+kedIyC4H+tbyGocGjZ7FBHMt0q1zbwwJ938HaJGTAek+fnXOwxlH1wv55SMXIMJHjAogdx3xAnjlL4AIAR92TK83IrDe/x4cJxoPpLlqhnvCAJC1lpk2US6Hv6HCy2D1lAdaSlpFeFySitASwt0Flx+goY8wQ/UX7hVyyeGlZxa5Jb1w8gt/k68iWE3K+5M8RQIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "player.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

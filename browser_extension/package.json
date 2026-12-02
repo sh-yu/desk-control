@@ -1,0 +1,13 @@
+{
+  "name": "desk-control-extension",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc && node package.mjs",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.35",
+    "typescript": "5.9.3"
+  }
+}
